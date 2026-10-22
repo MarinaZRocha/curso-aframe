@@ -49,27 +49,46 @@
          a 4 m de distância, apoiada no chão:
          <a-box position="0 1.5 -4" width="8" height="3" depth="0.2" material="src: #tijolos; repeat: 4 2"></a-box>
          Para as laterais, gire 90° em Y (rotation="0 90 0") e mude o X para ±4. -->
-
+    <a-box position="0 1.5 -4" width="8" height="3" depth="0.2" material="src: #tijolos; repeat: 4 2"></a-box>
+    <a-box rotation="0 90 0" position="0 1.5 0" width="8" height="3" depth="0.2" material="src: #tijolos; repeat: 4 2"></a-box>     
+    <a-box rotation=" 90 0" position="0 1.5 4" width="8" height="3" depth="0.2" material="src: #tijolos; repeat: 4 2"></a-box>
 
     <!-- TODO 2 e 3: mesa (grupo) com objetos em cima.
          DICA: <a-entity id="mesa" position="0 0 -2"> … filhos … </a-entity>
          Tampo: <a-box position="0 0.75 0" width="1.6" height="0.06" depth="0.8" material="src: #madeira"></a-box>
          Pernas: caixas finas (0.06 × 0.72 × 0.06) em x = ±0.75, z = ±0.35, y = 0.36.
          Objetos sobre o tampo: y ≈ 0.78 + metade da altura do objeto. -->
+    <a-entity id="mesa" position="0 0 -2">
+      <a-box position="0 0.75 0" width="1.6" height="0.06" depth="0.8" material="src: #madeira"></a-box>
+      <a-box position="0.75 1.1 0.36" width="0.06" height="0.72" depth="0.06" color="#3F2A1A" shadow="cast: true"></a-box>
+      <a-box position=" -0.75 1.1 0.36" width="0.06" height="0.72" depth="0.06" color="#3F2A1A" shadow="cast: true"></a-box>
+
+      <!-- Materiais sobre a mesa-->
+      <a-box      position="0.20 0.8 0.125" width="0.25" height="0.25" depth="0.25" material="color: #10B981; shader: flat"></a-box>        <!-- sem iluminação -->
+      <!-- <a-box      position="-0.3 0.93 0.25" width="0.25" height="0.25" depth="0.25" material="color: #3B82F6; opacity: 0.45; transparent: true"></a-box>
+      <a-torus-knot position="0.25 0.95 0.05" radius="0.1" radius-tubular="0.025" material="color: #F59E0B; wireframe: true"></a-torus-knot> -->
+      <a-sphere   position="0.8 0.93 0.06" radius="0.12" material="color: #111827; emissive: #F43F5E; emissiveIntensity: 1"></a-sphere> 
+    </a-entity>
 
 
     <!-- TODO 4: luminária.
          DICA: <a-entity light="type: point; intensity: 3; distance: 6; color: #FFD9A8" position="0 2.6 -2"></a-entity>
                <a-sphere position="0 2.6 -2" radius="0.1" material="shader: flat; color: #FFD9A8"></a-sphere> -->
+    
+    <a-entity light="type: point; intensity: 3; distance: 6; color: #FFD9A8" position="0 2.6 -2"></a-entity>
+    <a-sphere position="0 2.6 -2" radius="0.1" material="shader: flat; color: #FFD9A8"></a-sphere> -->
 
 
     <!-- TODO 5: troque o céu. DICA: <a-sky src="#ceu"></a-sky> -->
-    <a-sky color="#9CA3AF"></a-sky>
+
+    <a-sky src="#ceu" rotation="0 -90 0"></a-sky>
+
 
     <!-- TODO 6: seu nome.
          DICA: <a-text value="Sala de Fulana" font="../../assets/fontes/dejavu-pt-sdf.json"
                        position="0 2.2 -3.88" align="center" width="5" color="#FFFFFF"></a-text> -->
-
+    <a-text value="Sala de Marina" font="../../assets/fontes/dejavu-pt-sdf.json"
+                       position="0 2.2 -3.88" align="center" width="5" color="#FFFFFF"></a-text>  
 
     <!-- Luz ambiente (pronta). Ao declarar luzes, as luzes padrão do A-Frame são desligadas. -->
     <a-entity light="type: hemisphere; intensity: 0.7"></a-entity>
